@@ -13,16 +13,16 @@ let package = Package(
     ],
     products: [
         .library(
-            name: "RFC 2387",
-            targets: ["RFC 2387"]
+            name: "IETF RFC 2387",
+            targets: ["IETF RFC 2387"]
         ),
         .library(
-            name: "RFC 2387 Foundation Integration",
-            targets: ["RFC 2387 Foundation Integration"]
+            name: "IETF RFC 2387 Foundation Integration",
+            targets: ["IETF RFC 2387 Foundation Integration"]
         ),
         .library(
-            name: "RFC 2387 Coder",
-            targets: ["RFC 2387 Coder"]
+            name: "IETF RFC 2387 Coder",
+            targets: ["IETF RFC 2387 Coder"]
         ),
     ],
     traits: [
@@ -50,7 +50,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "RFC 2387",
+            name: "IETF RFC 2387",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "Byte", package: "byte"),
@@ -60,9 +60,9 @@ let package = Package(
             ]
         ),
         .target(
-            name: "RFC 2387 Foundation Integration",
+            name: "IETF RFC 2387 Foundation Integration",
             dependencies: [
-                .target(name: "RFC 2387"),
+                .target(name: "IETF RFC 2387"),
                 .product(name: "RFC 2045", package: "ietf-rfc-2045"),
                 .product(
                     name: "RFC 2045 Foundation Integration",
@@ -81,9 +81,9 @@ let package = Package(
             ]
         ),
         .target(
-            name: "RFC 2387 Coder",
+            name: "IETF RFC 2387 Coder",
             dependencies: [
-                .target(name: "RFC 2387"),
+                .target(name: "IETF RFC 2387"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder", package: "coder", condition: .when(traits: ["Coder"])),
                 .product(name: "Cursor", package: "cursor", condition: .when(traits: ["Coder"])),
@@ -96,9 +96,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "RFC 2387 Tests",
+            name: "IETF RFC 2387 Tests",
             dependencies: [
-                .target(name: "RFC 2387"),
+                .target(name: "IETF RFC 2387"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "RFC 2045", package: "ietf-rfc-2045"),
                 .product(name: "RFC 2046", package: "ietf-rfc-2046"),
@@ -106,10 +106,10 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "RFC 2387 Foundation Integration Tests",
+            name: "IETF RFC 2387 Foundation Integration Tests",
             dependencies: [
-                .target(name: "RFC 2387"),
-                .target(name: "RFC 2387 Foundation Integration"),
+                .target(name: "IETF RFC 2387"),
+                .target(name: "IETF RFC 2387 Foundation Integration"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "RFC 2045", package: "ietf-rfc-2045"),
                 .product(name: "RFC 2046", package: "ietf-rfc-2046"),
@@ -117,10 +117,10 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "RFC 2387 Coder Tests",
+            name: "IETF RFC 2387 Coder Tests",
             dependencies: [
-                .target(name: "RFC 2387"),
-                .target(name: "RFC 2387 Coder"),
+                .target(name: "IETF RFC 2387"),
+                .target(name: "IETF RFC 2387 Coder"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder", package: "coder", condition: .when(traits: ["Coder"])),
                 .product(name: "Cursor", package: "cursor", condition: .when(traits: ["Coder"])),

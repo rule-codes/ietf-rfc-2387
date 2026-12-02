@@ -1,7 +1,7 @@
 #if Coder
     public import Binary
     public import Byte
-    public import RFC_2387
+    public import IETF_RFC_2387
     import RFC_2046
 
     extension IETF.RFC.`2387`.Related: Binary.Serializable {
