@@ -2,5 +2,5 @@ version: 1
 builder:
   configs:
   - documentation_targets:
-    - RFC 2387
-    - RFC 2387 Foundation Integration
+    - IETF RFC 2387
+    - IETF RFC 2387 Foundation Integration

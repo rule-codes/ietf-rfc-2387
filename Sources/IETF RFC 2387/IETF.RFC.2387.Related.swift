@@ -11,7 +11,7 @@ extension IETF.RFC.`2387` {
 
         public let rootType: IETF.RFC.`2045`.ContentType
 
-        public let start: ContentID?
+        public let start: IETF.RFC.`5322`.Message.ID?
 
         public let startInfo: String?
 
@@ -19,7 +19,7 @@ extension IETF.RFC.`2387` {
             __unchecked: Void,
             multipart: IETF.RFC.`2046`.Multipart,
             rootType: IETF.RFC.`2045`.ContentType,
-            start: ContentID?,
+            start: IETF.RFC.`5322`.Message.ID?,
             startInfo: String?
         ) {
             self.multipart = multipart
@@ -32,7 +32,7 @@ extension IETF.RFC.`2387` {
             rootPart: IETF.RFC.`2046`.BodyPart,
             relatedParts: [IETF.RFC.`2046`.BodyPart],
             boundary: IETF.RFC.`2046`.Boundary,
-            start: ContentID? = nil,
+            start: IETF.RFC.`5322`.Message.ID? = nil,
             startInfo: String? = nil
         ) throws(Error) {
             let allParts = [rootPart] + relatedParts
@@ -87,7 +87,7 @@ extension IETF.RFC.`2387`.Related {
 extension IETF.RFC.`2387`.Related {
 
     package static func validate(
-        start: IETF.RFC.`2387`.ContentID?,
+        start: IETF.RFC.`5322`.Message.ID?,
         rootPart: IETF.RFC.`2046`.BodyPart
     ) throws(Error) {
         if let start, rootPart.contentID != start {
@@ -98,7 +98,7 @@ extension IETF.RFC.`2387`.Related {
     package static func inconsistency(
         multipart: IETF.RFC.`2046`.Multipart,
         rootType: IETF.RFC.`2045`.ContentType,
-        start: IETF.RFC.`2387`.ContentID?,
+        start: IETF.RFC.`5322`.Message.ID?,
         startInfo: String?
     ) -> String? {
         guard multipart.subtype == .related else {
@@ -130,18 +130,22 @@ extension IETF.RFC.`2387`.Related {
 
 extension IETF.RFC.`2046`.BodyPart {
 
-    public var contentID: IETF.RFC.`2387`.ContentID? {
+    public var contentID: IETF.RFC.`5322`.Message.ID? {
         guard
             let header = headers.custom.first(where: { $0.name == IETF.RFC.`5322`.Header.Name.contentId })
         else { return nil }
-        return try? IETF.RFC.`2387`.ContentID(header.value.rawValue)
+        do throws(IETF.RFC.`5322`.Message.ID.Error) {
+            return try IETF.RFC.`5322`.Message.ID(header.value.description)
+        } catch {
+            return nil
+        }
     }
 }
 
 extension IETF.RFC.`2387`.Related {
 
     public static func inline(
-        contentID: IETF.RFC.`2387`.ContentID,
+        contentID: IETF.RFC.`5322`.Message.ID,
         contentType: IETF.RFC.`2045`.ContentType,
         transferEncoding: IETF.RFC.`2045`.ContentTransferEncoding = .base64,
         content: [Byte]
@@ -167,7 +171,7 @@ extension IETF.RFC.`2387`.Related {
         rootPart: IETF.RFC.`2046`.BodyPart,
         relatedParts: [IETF.RFC.`2046`.BodyPart],
         boundary: IETF.RFC.`2046`.Boundary,
-        start: IETF.RFC.`2387`.ContentID? = nil
+        start: IETF.RFC.`5322`.Message.ID? = nil
     ) throws(Error) -> IETF.RFC.`2046`.Multipart {
         try Self(
             rootPart: rootPart,

@@ -20,7 +20,7 @@ extension `RFC 2387 Tests` {
             )
 
             let imagePart = try IETF.RFC.`2387`.Related.inline(
-                contentID: try IETF.RFC.`2387`.ContentID("logo@example.com"),
+                contentID: try IETF.RFC.`5322`.Message.ID("logo@example.com"),
                 contentType: .imagePNG,
                 content: [Byte](utf8: "PNG")
             )
@@ -41,7 +41,7 @@ extension `RFC 2387 Tests` {
             let htmlPart = IETF.RFC.`2046`.BodyPart(contentType: .textHTMLUTF8, text: "<p>Test</p>")
 
             let imagePart = try IETF.RFC.`2387`.Related.inline(
-                contentID: try IETF.RFC.`2387`.ContentID("img@example.com"),
+                contentID: try IETF.RFC.`5322`.Message.ID("img@example.com"),
                 contentType: .imageJPEG,
                 content: []
             )
@@ -61,7 +61,7 @@ extension `RFC 2387 Tests` {
         @Test
         func `Multipart/related with start Content-ID parameter`() throws {
             let htmlPart = try IETF.RFC.`2387`.Related.inline(
-                contentID: try IETF.RFC.`2387`.ContentID("root@example.com"),
+                contentID: try IETF.RFC.`5322`.Message.ID("root@example.com"),
                 contentType: .textHTMLUTF8,
                 content: [Byte](utf8: "<html><body>Test</body></html>")
             )
@@ -71,7 +71,7 @@ extension `RFC 2387 Tests` {
                 rootPart: htmlPart,
                 relatedParts: [],
                 boundary: boundary,
-                start: try IETF.RFC.`2387`.ContentID("root@example.com")
+                start: try IETF.RFC.`5322`.Message.ID("root@example.com")
             )
 
             #expect(related.subtype == .related)
@@ -103,13 +103,13 @@ extension `RFC 2387 Tests` {
             let htmlPart = IETF.RFC.`2046`.BodyPart(contentType: .textHTMLUTF8, text: htmlContent)
 
             let logoPart = try IETF.RFC.`2387`.Related.inline(
-                contentID: try IETF.RFC.`2387`.ContentID("logo@example.com"),
+                contentID: try IETF.RFC.`5322`.Message.ID("logo@example.com"),
                 contentType: .imagePNG,
                 content: [Byte](utf8: "logo")
             )
 
             let bannerPart = try IETF.RFC.`2387`.Related.inline(
-                contentID: try IETF.RFC.`2387`.ContentID("banner@example.com"),
+                contentID: try IETF.RFC.`5322`.Message.ID("banner@example.com"),
                 contentType: .imageJPEG,
                 content: [Byte](utf8: "banner")
             )
@@ -122,8 +122,8 @@ extension `RFC 2387 Tests` {
             )
 
             #expect(related.parts.count == 3)
-            #expect(related.parts[1].contentID == (try IETF.RFC.`2387`.ContentID("logo@example.com")))
-            #expect(related.parts[2].contentID == (try IETF.RFC.`2387`.ContentID("banner@example.com")))
+            #expect(related.parts[1].contentID == (try IETF.RFC.`5322`.Message.ID("logo@example.com")))
+            #expect(related.parts[2].contentID == (try IETF.RFC.`5322`.Message.ID("banner@example.com")))
         }
 
         @Test
@@ -151,12 +151,12 @@ extension `RFC 2387 Tests` {
         @Test
         func `Using inline convenience method`() throws {
             let imagePart = try IETF.RFC.`2387`.Related.inline(
-                contentID: try IETF.RFC.`2387`.ContentID("logo@example.com"),
+                contentID: try IETF.RFC.`5322`.Message.ID("logo@example.com"),
                 contentType: .imagePNG,
                 content: [Byte](utf8: "JPG")
             )
 
-            #expect(imagePart.contentID == (try IETF.RFC.`2387`.ContentID("logo@example.com")))
+            #expect(imagePart.contentID == (try IETF.RFC.`5322`.Message.ID("logo@example.com")))
             #expect(imagePart.contentType?.type == "image")
             #expect(imagePart.contentType?.subtype == "png")
         }
@@ -164,17 +164,17 @@ extension `RFC 2387 Tests` {
         @Test
         func `Content-ID accessor returns the typed Content-ID`() throws {
             let imagePart = try IETF.RFC.`2387`.Related.inline(
-                contentID: try IETF.RFC.`2387`.ContentID("test@example.com"),
+                contentID: try IETF.RFC.`5322`.Message.ID("test@example.com"),
                 contentType: .imageGIF,
                 content: []
             )
 
-            #expect(imagePart.contentID == (try IETF.RFC.`2387`.ContentID("test@example.com")))
+            #expect(imagePart.contentID == (try IETF.RFC.`5322`.Message.ID("test@example.com")))
         }
 
         @Test
         func `Content-ID is the RFC 5322 message identifier`() throws {
-            let contentID = try IETF.RFC.`2387`.ContentID("test@example.com")
+            let contentID = try IETF.RFC.`5322`.Message.ID("test@example.com")
 
             #expect(contentID.description == "<test@example.com>")
         }
@@ -190,7 +190,7 @@ extension `RFC 2387 Tests` {
                 return IETF.RFC.`2046`.BodyPart(contentType: .textHTMLUTF8, text: "<p>Root</p>")
             }
             return try IETF.RFC.`2387`.Related.inline(
-                contentID: try IETF.RFC.`2387`.ContentID(id),
+                contentID: try IETF.RFC.`5322`.Message.ID(id),
                 contentType: .textHTMLUTF8,
                 content: [Byte](utf8: "<p>Root</p>")
             )
@@ -198,7 +198,7 @@ extension `RFC 2387 Tests` {
 
         static func image(id: String) throws -> IETF.RFC.`2046`.BodyPart {
             try IETF.RFC.`2387`.Related.inline(
-                contentID: try IETF.RFC.`2387`.ContentID(id),
+                contentID: try IETF.RFC.`5322`.Message.ID(id),
                 contentType: .imagePNG,
                 content: [Byte](utf8: "PNG")
             )
@@ -210,9 +210,9 @@ extension `RFC 2387 Tests` {
                 rootPart: try Self.root(id: "root@example.com"),
                 relatedParts: [try Self.image(id: "logo@example.com")],
                 boundary: try IETF.RFC.`2046`.Boundary("b"),
-                start: try IETF.RFC.`2387`.ContentID("root@example.com")
+                start: try IETF.RFC.`5322`.Message.ID("root@example.com")
             )
-            #expect(related.start == (try IETF.RFC.`2387`.ContentID("root@example.com")))
+            #expect(related.start == (try IETF.RFC.`5322`.Message.ID("root@example.com")))
             #expect(related.rootPart?.contentID == related.start)
         }
 
@@ -229,7 +229,7 @@ extension `RFC 2387 Tests` {
 
         @Test
         func `start with a root that has no Content-ID is refused`() throws {
-            let start = try IETF.RFC.`2387`.ContentID("root@example.com")
+            let start = try IETF.RFC.`5322`.Message.ID("root@example.com")
             #expect(throws: IETF.RFC.`2387`.Related.Error.startNotFound(start)) {
                 try IETF.RFC.`2387`.Related(
                     rootPart: try Self.root(id: nil),
@@ -242,7 +242,7 @@ extension `RFC 2387 Tests` {
 
         @Test
         func `start different from the root Content-ID is refused`() throws {
-            let start = try IETF.RFC.`2387`.ContentID("other@example.com")
+            let start = try IETF.RFC.`5322`.Message.ID("other@example.com")
             #expect(throws: IETF.RFC.`2387`.Related.Error.startNotFound(start)) {
                 try IETF.RFC.`2387`.Related(
                     rootPart: try Self.root(id: "root@example.com"),
@@ -255,7 +255,7 @@ extension `RFC 2387 Tests` {
 
         @Test
         func `start naming only a related part is refused`() throws {
-            let start = try IETF.RFC.`2387`.ContentID("logo@example.com")
+            let start = try IETF.RFC.`5322`.Message.ID("logo@example.com")
             #expect(throws: IETF.RFC.`2387`.Related.Error.startNotFound(start)) {
                 try IETF.RFC.`2387`.Related(
                     rootPart: try Self.root(id: "root@example.com"),
@@ -277,7 +277,7 @@ extension `RFC 2387 Tests` {
                 return IETF.RFC.`2046`.BodyPart(contentType: .textHTMLUTF8, text: "<p>Root</p>")
             }
             return try IETF.RFC.`2387`.Related.inline(
-                contentID: try IETF.RFC.`2387`.ContentID(id),
+                contentID: try IETF.RFC.`5322`.Message.ID(id),
                 contentType: .textHTMLUTF8,
                 content: [Byte](utf8: "<p>Root</p>")
             )
@@ -285,7 +285,7 @@ extension `RFC 2387 Tests` {
 
         static func image(id: String) throws -> IETF.RFC.`2046`.BodyPart {
             try IETF.RFC.`2387`.Related.inline(
-                contentID: try IETF.RFC.`2387`.ContentID(id),
+                contentID: try IETF.RFC.`5322`.Message.ID(id),
                 contentType: .imagePNG,
                 content: [Byte](utf8: "PNG")
             )
@@ -297,7 +297,7 @@ extension `RFC 2387 Tests` {
                 rootPart: try Self.part(id: "root@example.com"),
                 relatedParts: [try Self.image(id: "logo@example.com")],
                 boundary: try IETF.RFC.`2046`.Boundary("b"),
-                start: try IETF.RFC.`2387`.ContentID("root@example.com")
+                start: try IETF.RFC.`5322`.Message.ID("root@example.com")
             )
             #expect(multipart.additionalParameters[.start] == "<root@example.com>")
             #expect(multipart.parts.count == 2)
@@ -315,36 +315,36 @@ extension `RFC 2387 Tests` {
 
         @Test
         func `a start different from the root Content-ID throws startNotFound`() throws {
-            #expect(throws: IETF.RFC.`2387`.Related.Error.startNotFound(try IETF.RFC.`2387`.ContentID("other@example.com"))) {
+            #expect(throws: IETF.RFC.`2387`.Related.Error.startNotFound(try IETF.RFC.`5322`.Message.ID("other@example.com"))) {
                 try IETF.RFC.`2387`.Related.multipart(
                     rootPart: try Self.part(id: "root@example.com"),
                     relatedParts: [],
                     boundary: try IETF.RFC.`2046`.Boundary("b"),
-                    start: try IETF.RFC.`2387`.ContentID("other@example.com")
+                    start: try IETF.RFC.`5322`.Message.ID("other@example.com")
                 )
             }
         }
 
         @Test
         func `a start with a root that has no Content-ID throws startNotFound`() throws {
-            #expect(throws: IETF.RFC.`2387`.Related.Error.startNotFound(try IETF.RFC.`2387`.ContentID("root@example.com"))) {
+            #expect(throws: IETF.RFC.`2387`.Related.Error.startNotFound(try IETF.RFC.`5322`.Message.ID("root@example.com"))) {
                 try IETF.RFC.`2387`.Related.multipart(
                     rootPart: try Self.part(id: nil),
                     relatedParts: [],
                     boundary: try IETF.RFC.`2046`.Boundary("b"),
-                    start: try IETF.RFC.`2387`.ContentID("root@example.com")
+                    start: try IETF.RFC.`5322`.Message.ID("root@example.com")
                 )
             }
         }
 
         @Test
         func `a start naming only a related part throws startNotFound`() throws {
-            #expect(throws: IETF.RFC.`2387`.Related.Error.startNotFound(try IETF.RFC.`2387`.ContentID("logo@example.com"))) {
+            #expect(throws: IETF.RFC.`2387`.Related.Error.startNotFound(try IETF.RFC.`5322`.Message.ID("logo@example.com"))) {
                 try IETF.RFC.`2387`.Related.multipart(
                     rootPart: try Self.part(id: "root@example.com"),
                     relatedParts: [try Self.image(id: "logo@example.com")],
                     boundary: try IETF.RFC.`2046`.Boundary("b"),
-                    start: try IETF.RFC.`2387`.ContentID("logo@example.com")
+                    start: try IETF.RFC.`5322`.Message.ID("logo@example.com")
                 )
             }
         }

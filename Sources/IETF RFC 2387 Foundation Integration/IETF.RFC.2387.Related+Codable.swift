@@ -19,7 +19,7 @@ extension IETF.RFC.`2387`.Related: Encodable, Decodable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         let multipart = try container.decode(IETF.RFC.`2046`.Multipart.self, forKey: .multipart)
         let rootType = try container.decode(IETF.RFC.`2045`.ContentType.self, forKey: .rootType)
-        let start = try container.decodeIfPresent(IETF.RFC.`2387`.ContentID.self, forKey: .start)
+        let start = try container.decodeIfPresent(IETF.RFC.`5322`.Message.ID.self, forKey: .start)
         let startInfo = try container.decodeIfPresent(String.self, forKey: .startInfo)
         if let inconsistency = Self.inconsistency(
             multipart: multipart,

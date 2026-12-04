@@ -9,7 +9,7 @@ extension IETF.RFC.`2387`.Related {
 
         case missingRootType
 
-        case startNotFound(IETF.RFC.`2387`.ContentID)
+        case startNotFound(IETF.RFC.`5322`.Message.ID)
 
         case multipartError(IETF.RFC.`2046`.Multipart.Error)
     }

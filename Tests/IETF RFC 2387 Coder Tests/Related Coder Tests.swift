@@ -19,7 +19,7 @@
                     text: "<img src='cid:logo@example.com'>"
                 )
                 let imagePart = try IETF.RFC.`2387`.Related.inline(
-                    contentID: try IETF.RFC.`2387`.ContentID("logo@example.com"),
+                    contentID: try IETF.RFC.`5322`.Message.ID("logo@example.com"),
                     contentType: .imagePNG,
                     content: [Byte](utf8: "PNG")
                 )
@@ -44,7 +44,7 @@
                 #expect(parsed.rootType.type == "text")
                 #expect(parsed.rootType.subtype == "html")
                 #expect(parsed.parts[0].content.rawValue == [Byte](utf8: "<img src='cid:logo@example.com'>"))
-                #expect(parsed.parts[1].contentID == (try IETF.RFC.`2387`.ContentID("logo@example.com")))
+                #expect(parsed.parts[1].contentID == (try IETF.RFC.`5322`.Message.ID("logo@example.com")))
                 #expect(parsed.parts[1].content.rawValue == [Byte](utf8: "PNG"))
                 #expect(parsed.parts[1].contentType?.subtype == "png")
             }

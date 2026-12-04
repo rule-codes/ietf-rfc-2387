@@ -27,7 +27,7 @@ extension `Related Codable Tests` {
 
         static func root(id: String) throws -> IETF.RFC.`2046`.BodyPart {
             try IETF.RFC.`2387`.Related.inline(
-                contentID: try IETF.RFC.`2387`.ContentID(id),
+                contentID: try IETF.RFC.`5322`.Message.ID(id),
                 contentType: .textHTMLUTF8,
                 content: [Byte](utf8: "<p>Hello</p>")
             )
@@ -40,13 +40,13 @@ extension `Related Codable Tests` {
                 rootPart: try root(id: "root@example.com"),
                 relatedParts: [
                     try IETF.RFC.`2387`.Related.inline(
-                        contentID: try IETF.RFC.`2387`.ContentID("logo@example.com"),
+                        contentID: try IETF.RFC.`5322`.Message.ID("logo@example.com"),
                         contentType: .imagePNG,
                         content: [Byte](utf8: "PNG")
                     )
                 ],
                 boundary: try IETF.RFC.`2046`.Boundary("----=_Test_Boundary"),
-                start: try IETF.RFC.`2387`.ContentID("root@example.com"),
+                start: try IETF.RFC.`5322`.Message.ID("root@example.com"),
                 startInfo: "-o ps"
             )
             var object = try #require(
@@ -59,7 +59,7 @@ extension `Related Codable Tests` {
         @Test
         func `Decoding the unmodified encoding of a rooted value succeeds`() throws {
             let decoded = try JSONDecoder().decode(IETF.RFC.`2387`.Related.self, from: try Self.encodedObject { _ in })
-            #expect(decoded.start == (try IETF.RFC.`2387`.ContentID("root@example.com")))
+            #expect(decoded.start == (try IETF.RFC.`5322`.Message.ID("root@example.com")))
             #expect(decoded.parts.count == 2)
         }
 
@@ -127,7 +127,7 @@ extension `Related Codable Tests` {
                 rootPart: try Self.root(id: "root@example.com"),
                 relatedParts: [],
                 boundary: try IETF.RFC.`2046`.Boundary("----=_Test_Boundary"),
-                start: try IETF.RFC.`2387`.ContentID("root@example.com"),
+                start: try IETF.RFC.`5322`.Message.ID("root@example.com"),
                 startInfo: "-o ps"
             )
 
@@ -137,7 +137,7 @@ extension `Related Codable Tests` {
             )
 
             #expect(decoded == original)
-            #expect(decoded.start == (try IETF.RFC.`2387`.ContentID("root@example.com")))
+            #expect(decoded.start == (try IETF.RFC.`5322`.Message.ID("root@example.com")))
             #expect(decoded.startInfo == "-o ps")
             #expect(decoded.boundary == original.boundary)
         }
@@ -169,7 +169,7 @@ extension `Related Codable Tests` {
                 ),
                 relatedParts: [
                     try IETF.RFC.`2387`.Related.inline(
-                        contentID: try IETF.RFC.`2387`.ContentID("logo@example.com"),
+                        contentID: try IETF.RFC.`5322`.Message.ID("logo@example.com"),
                         contentType: .imagePNG,
                         content: [Byte](utf8: "PNG")
                     )
@@ -184,7 +184,7 @@ extension `Related Codable Tests` {
 
             #expect(decoded == original)
             #expect(decoded.parts.count == 2)
-            #expect(decoded.parts[1].contentID == (try IETF.RFC.`2387`.ContentID("logo@example.com")))
+            #expect(decoded.parts[1].contentID == (try IETF.RFC.`5322`.Message.ID("logo@example.com")))
             #expect(decoded.multipart.subtype == .related)
         }
 
@@ -194,7 +194,7 @@ extension `Related Codable Tests` {
                 rootPart: try Self.root(id: "root@example.com"),
                 relatedParts: [],
                 boundary: try IETF.RFC.`2046`.Boundary("----=_Test_Boundary"),
-                start: try IETF.RFC.`2387`.ContentID("root@example.com"),
+                start: try IETF.RFC.`5322`.Message.ID("root@example.com"),
                 startInfo: "-o ps"
             )
 
@@ -226,7 +226,7 @@ extension `Related Codable Tests` {
                 rootPart: try Self.root(id: "root@example.com"),
                 relatedParts: [],
                 boundary: try IETF.RFC.`2046`.Boundary("----=_Test_Boundary"),
-                start: try IETF.RFC.`2387`.ContentID("root@example.com")
+                start: try IETF.RFC.`5322`.Message.ID("root@example.com")
             )
             let json = String(decoding: try JSONEncoder().encode(related), as: UTF8.self)
             let corrupted = json.replacingOccurrences(of: "<root@example.com>", with: "root-example")
