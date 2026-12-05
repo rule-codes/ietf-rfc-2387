@@ -2,7 +2,7 @@
     public import Byte
     public import Coder
     public import Cursor
-    public import RFC_2046
+    public import IETF_RFC_2046
     public import IETF_RFC_2387
     import Binary
     import Parser

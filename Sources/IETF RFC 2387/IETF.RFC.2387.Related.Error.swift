@@ -1,5 +1,5 @@
-public import RFC_2046
-public import RFC_5322
+public import IETF_RFC_2046
+public import IETF_RFC_5322
 
 extension IETF.RFC.`2387`.Related {
 

@@ -2,7 +2,7 @@
     public import Binary
     public import Byte
     public import IETF_RFC_2387
-    import RFC_2046
+    import IETF_RFC_2046
 
     extension IETF.RFC.`2387`.Related: Binary.Serializable {
 

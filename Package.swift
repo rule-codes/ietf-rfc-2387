@@ -54,28 +54,28 @@ let package = Package(
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "Byte", package: "byte"),
-                .product(name: "RFC 2045", package: "ietf-rfc-2045"),
-                .product(name: "RFC 2046", package: "ietf-rfc-2046"),
-                .product(name: "RFC 5322", package: "ietf-rfc-5322"),
+                .product(name: "IETF RFC 2045", package: "ietf-rfc-2045"),
+                .product(name: "IETF RFC 2046", package: "ietf-rfc-2046"),
+                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
             ]
         ),
         .target(
             name: "IETF RFC 2387 Foundation Integration",
             dependencies: [
                 .target(name: "IETF RFC 2387"),
-                .product(name: "RFC 2045", package: "ietf-rfc-2045"),
+                .product(name: "IETF RFC 2045", package: "ietf-rfc-2045"),
                 .product(
-                    name: "RFC 2045 Foundation Integration",
+                    name: "IETF RFC 2045 Foundation Integration",
                     package: "ietf-rfc-2045"
                 ),
-                .product(name: "RFC 2046", package: "ietf-rfc-2046"),
+                .product(name: "IETF RFC 2046", package: "ietf-rfc-2046"),
                 .product(
-                    name: "RFC 2046 Foundation Integration",
+                    name: "IETF RFC 2046 Foundation Integration",
                     package: "ietf-rfc-2046"
                 ),
-                .product(name: "RFC 5322", package: "ietf-rfc-5322"),
+                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
                 .product(
-                    name: "RFC 5322 Foundation Integration",
+                    name: "IETF RFC 5322 Foundation Integration",
                     package: "ietf-rfc-5322"
                 ),
             ]
@@ -89,9 +89,9 @@ let package = Package(
                 .product(name: "Cursor", package: "cursor"),
                 .product(name: "Parser", package: "parser"),
                 .product(name: "Serializer", package: "serializer"),
-                .product(name: "RFC 2045", package: "ietf-rfc-2045"),
-                .product(name: "RFC 2046", package: "ietf-rfc-2046"),
-                .product(name: "RFC 5322", package: "ietf-rfc-5322"),
+                .product(name: "IETF RFC 2045", package: "ietf-rfc-2045"),
+                .product(name: "IETF RFC 2046", package: "ietf-rfc-2046"),
+                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
                 .product(name: "Binary", package: "binary"),
             ]
         ),
@@ -100,9 +100,9 @@ let package = Package(
             dependencies: [
                 .target(name: "IETF RFC 2387"),
                 .product(name: "Byte", package: "byte"),
-                .product(name: "RFC 2045", package: "ietf-rfc-2045"),
-                .product(name: "RFC 2046", package: "ietf-rfc-2046"),
-                .product(name: "RFC 5322", package: "ietf-rfc-5322"),
+                .product(name: "IETF RFC 2045", package: "ietf-rfc-2045"),
+                .product(name: "IETF RFC 2046", package: "ietf-rfc-2046"),
+                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
             ]
         ),
         .testTarget(
@@ -111,9 +111,9 @@ let package = Package(
                 .target(name: "IETF RFC 2387"),
                 .target(name: "IETF RFC 2387 Foundation Integration"),
                 .product(name: "Byte", package: "byte"),
-                .product(name: "RFC 2045", package: "ietf-rfc-2045"),
-                .product(name: "RFC 2046", package: "ietf-rfc-2046"),
-                .product(name: "RFC 5322", package: "ietf-rfc-5322"),
+                .product(name: "IETF RFC 2045", package: "ietf-rfc-2045"),
+                .product(name: "IETF RFC 2046", package: "ietf-rfc-2046"),
+                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
             ]
         ),
         .testTarget(
@@ -124,9 +124,9 @@ let package = Package(
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Cursor", package: "cursor"),
-                .product(name: "RFC 2045", package: "ietf-rfc-2045"),
-                .product(name: "RFC 2046", package: "ietf-rfc-2046"),
-                .product(name: "RFC 5322", package: "ietf-rfc-5322"),
+                .product(name: "IETF RFC 2045", package: "ietf-rfc-2045"),
+                .product(name: "IETF RFC 2046", package: "ietf-rfc-2046"),
+                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
                 .product(name: "Binary", package: "binary"),
             ]
         ),
