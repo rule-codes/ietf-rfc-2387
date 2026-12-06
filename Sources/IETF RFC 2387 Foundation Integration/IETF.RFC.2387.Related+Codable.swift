@@ -1,8 +1,8 @@
-public import IETF_RFC_2387
 import IETF_RFC_2045
 import IETF_RFC_2045_Foundation_Integration
 import IETF_RFC_2046
 import IETF_RFC_2046_Foundation_Integration
+public import IETF_RFC_2387
 import IETF_RFC_5322
 import IETF_RFC_5322_Foundation_Integration
 

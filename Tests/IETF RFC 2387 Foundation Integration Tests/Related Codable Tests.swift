@@ -1,9 +1,9 @@
 import Byte
 import Foundation
-import IETF_RFC_2387
-import IETF_RFC_2387_Foundation_Integration
 import IETF_RFC_2045
 import IETF_RFC_2046
+import IETF_RFC_2387
+import IETF_RFC_2387_Foundation_Integration
 import IETF_RFC_5322
 import Testing
 
