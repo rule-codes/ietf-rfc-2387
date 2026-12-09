@@ -1,6 +1,6 @@
 # ietf-rfc-2387
 
-Use this package when you build or read a `multipart/related` body, such as an HTML email whose images are attached and referenced by Content-ID. Start from `IETF.RFC.`2387`.Related`, and make each attached part with `IETF.RFC.`2387`.Related.inline(contentID:contentType:transferEncoding:content:)`. For other multipart subtypes, use `IETF.RFC.`2046`.Multipart` from swift-rfc-2046 directly.
+Use this package when you build or read a `multipart/related` body, such as an HTML email whose images are attached and referenced by Content-ID. Start from `IETF.RFC.`2387`.Related`, and make each attached part with `IETF.RFC.`2387`.Related.inline(contentID:contentType:transferEncoding:content:)`. For other multipart subtypes, use `IETF.RFC.`2046`.Multipart` from ietf-rfc-2046 directly.
 
 ## Laws
 
