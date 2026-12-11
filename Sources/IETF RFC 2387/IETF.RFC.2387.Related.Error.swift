@@ -3,7 +3,7 @@ public import IETF_RFC_5322
 
 extension IETF.RFC.`2387`.Related {
 
-    public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Sendable, Equatable {
 
         case emptyParts
 
