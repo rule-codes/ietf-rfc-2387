@@ -9,68 +9,43 @@
     import Testing
 
     extension Allocations {
-        nonisolated(unsafe) static let boundary: IETF.RFC.`2046`.Boundary = try! IETF.RFC.`2046`.Boundary("----=_Part_2387")
-
-        nonisolated(unsafe) static let related: IETF.RFC.`2387`.Related = try! IETF.RFC.`2387`.Related(
-            rootPart: IETF.RFC.`2046`.BodyPart(contentType: .textHTMLUTF8, text: "<img src='cid:logo@example.com'>"),
-            relatedParts: [
-                try! IETF.RFC.`2387`.Related.inline(
-                    contentID: try! IETF.RFC.`5322`.Message.ID("logo@example.com"),
-                    contentType: .imagePNG,
-                    content: [Byte](utf8: "PNG")
-                )
-            ],
-            boundary: Self.boundary
-        )
-
-        nonisolated(unsafe) static let coder = IETF.RFC.`2387`.Related.coder(boundary: Self.boundary)
-
-        nonisolated(unsafe) static let wire: [Byte] = [Byte](Self.related)
-
         @Test
-        func `IETF.RFC.2387.Related.Coder.init(boundary:) makes no allocation`() {
+        func `IETF.RFC.2387.Related.Coder is within its counts`() throws {
+            let boundary = try IETF.RFC.`2046`.Boundary("----=_Part_2387")
+            let image = try IETF.RFC.`2387`.Related.inline(
+                contentID: try IETF.RFC.`5322`.Message.ID("logo@example.com"),
+                contentType: .imagePNG,
+                content: [Byte](utf8: "PNG")
+            )
+            let related = try IETF.RFC.`2387`.Related(
+                rootPart: IETF.RFC.`2046`.BodyPart(contentType: .textHTMLUTF8, text: "<img src='cid:logo@example.com'>"),
+                relatedParts: [image],
+                boundary: boundary
+            )
+            let coder = IETF.RFC.`2387`.Related.coder(boundary: boundary)
+            let wire = [Byte](related)
             Self.record("IETF.RFC.`2387`.Related.Coder.init(boundary:)", expected: 0) {
-                Benchmark.consume(IETF.RFC.`2387`.Related.Coder<ArraySlice<Byte>, [Byte]>(boundary: Self.boundary))
+                Benchmark.consume(IETF.RFC.`2387`.Related.Coder<ArraySlice<Byte>, [Byte]>(boundary: boundary))
             }
-        }
-
-        @Test
-        func `IETF.RFC.2387.Related.coder(boundary:) makes no allocation`() {
             Self.record("IETF.RFC.`2387`.Related.coder(boundary:)", expected: 0) {
-                Benchmark.consume(IETF.RFC.`2387`.Related.coder(boundary: Self.boundary))
+                Benchmark.consume(IETF.RFC.`2387`.Related.coder(boundary: boundary))
             }
-        }
-
-        @Test
-        func `IETF.RFC.2387.Related.Coder.parse(_:) is within its count`() {
             Self.record("IETF.RFC.`2387`.Related.Coder.parse(_:)", expected: 532) {
-                var input = Self.wire[...]
-                Benchmark.consume(try? Self.coder.parse(&input))
+                var input = wire[...]
+                do { Benchmark.consume(try coder.parse(&input)) } catch {}
             }
-        }
-
-        @Test
-        func `IETF.RFC.2387.Related.Coder.serialize(_:into:) is within its count`() {
             Self.record("IETF.RFC.`2387`.Related.Coder.serialize(_:into:)", expected: 11) {
                 var buffer: [Byte] = []
-                try? Self.coder.serialize(Self.related, into: &buffer)
+                do { try coder.serialize(related, into: &buffer) } catch {}
                 Benchmark.consume(buffer)
             }
-        }
-
-        @Test
-        func `IETF.RFC.2387.Related.serialize(_:into:) is within its count`() {
             Self.record("IETF.RFC.`2387`.Related.serialize(_:into:)", expected: 11) {
                 var buffer: [Byte] = []
-                IETF.RFC.`2387`.Related.serialize(Self.related, into: &buffer)
+                IETF.RFC.`2387`.Related.serialize(related, into: &buffer)
                 Benchmark.consume(buffer)
             }
-        }
-
-        @Test
-        func `[Byte].init(_:) of a Related is within its count`() {
             Self.record("[Byte].init(_:)", expected: 11) {
-                Benchmark.consume([Byte](Self.related))
+                Benchmark.consume([Byte](related))
             }
         }
     }
