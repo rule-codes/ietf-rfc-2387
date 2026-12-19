@@ -4,6 +4,7 @@ import IETF_RFC_2045
 import IETF_RFC_2046
 import IETF_RFC_2387
 import IETF_RFC_5322
+import IETF_RFC_6838
 import Testing
 
 enum `RFC 2387 Tests` {}
@@ -137,8 +138,8 @@ extension `RFC 2387 Tests` {
                 boundary: boundary
             )
 
-            #expect(related.rootType.type == "text")
-            #expect(related.rootType.subtype == "html")
+            #expect(related.rootType.type.rawValue == "text")
+            #expect(related.rootType.subtype.rawValue == "html")
             #expect(related.parts.count == 1)
         }
     }
@@ -157,8 +158,8 @@ extension `RFC 2387 Tests` {
             )
 
             #expect(imagePart.contentID == (try IETF.RFC.`5322`.Message.ID("logo@example.com")))
-            #expect(imagePart.contentType?.type == "image")
-            #expect(imagePart.contentType?.subtype == "png")
+            #expect(imagePart.contentType?.type.rawValue == "image")
+            #expect(imagePart.contentType?.subtype.rawValue == "png")
         }
 
         @Test

@@ -5,6 +5,7 @@
     import IETF_RFC_2387
     import IETF_RFC_2387_Coder
     import IETF_RFC_5322
+    import IETF_RFC_6838
     import Testing
 
     enum `Related Coder Tests` {}
@@ -41,12 +42,12 @@
                 #expect(input.isEmpty)
                 #expect(parsed.boundary == boundary)
                 #expect(parsed.parts.count == 2)
-                #expect(parsed.rootType.type == "text")
-                #expect(parsed.rootType.subtype == "html")
+                #expect(parsed.rootType.type.rawValue == "text")
+                #expect(parsed.rootType.subtype.rawValue == "html")
                 #expect(parsed.parts[0].content.rawValue == [Byte](utf8: "<img src='cid:logo@example.com'>"))
                 #expect(parsed.parts[1].contentID == (try IETF.RFC.`5322`.Message.ID("logo@example.com")))
                 #expect(parsed.parts[1].content.rawValue == [Byte](utf8: "PNG"))
-                #expect(parsed.parts[1].contentType?.subtype == "png")
+                #expect(parsed.parts[1].contentType?.subtype.rawValue == "png")
             }
 
             @Test
