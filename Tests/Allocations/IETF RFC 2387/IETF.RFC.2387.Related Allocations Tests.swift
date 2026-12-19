@@ -55,7 +55,11 @@
                 Benchmark.consume(related.boundary)
             }
             Self.record("IETF.RFC.`2387`.Related.contentType", expected: 2) {
-                Benchmark.consume(related.contentType)
+                do throws(IETF.RFC.`2387`.Related.Error) {
+                    Benchmark.consume(try related.contentType)
+                } catch {
+                    Benchmark.consume(error)
+                }
             }
             Self.record("IETF.RFC.`2387`.Related.parts", expected: 0) {
                 Benchmark.consume(related.parts)

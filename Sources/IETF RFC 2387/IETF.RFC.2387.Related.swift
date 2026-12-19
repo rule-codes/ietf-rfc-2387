@@ -194,7 +194,13 @@ extension IETF.RFC.`2045`.Parameter.Name {
 extension IETF.RFC.`2387`.Related {
 
     public var contentType: IETF.RFC.`2045`.ContentType {
-        multipart.contentType
+        get throws(Error) {
+            do throws(IETF.RFC.`2046`.Multipart.Error) {
+                return try multipart.contentType
+            } catch {
+                throw Error.multipartError(error)
+            }
+        }
     }
 
     public var parts: [IETF.RFC.`2046`.BodyPart] {
