@@ -123,8 +123,8 @@ extension `RFC 2387 Tests` {
             )
 
             #expect(related.parts.count == 3)
-            #expect(related.parts[1].contentID == (try IETF.RFC.`5322`.Message.ID("logo@example.com")))
-            #expect(related.parts[2].contentID == (try IETF.RFC.`5322`.Message.ID("banner@example.com")))
+            #expect(IETF.RFC.`2387`.Related.contentID(of: related.parts[1]) == (try IETF.RFC.`5322`.Message.ID("logo@example.com")))
+            #expect(IETF.RFC.`2387`.Related.contentID(of: related.parts[2]) == (try IETF.RFC.`5322`.Message.ID("banner@example.com")))
         }
 
         @Test
@@ -157,7 +157,7 @@ extension `RFC 2387 Tests` {
                 content: [Byte](utf8: "JPG")
             )
 
-            #expect(imagePart.contentID == (try IETF.RFC.`5322`.Message.ID("logo@example.com")))
+            #expect(IETF.RFC.`2387`.Related.contentID(of: imagePart) == (try IETF.RFC.`5322`.Message.ID("logo@example.com")))
             #expect(imagePart.contentType?.type.rawValue == "image")
             #expect(imagePart.contentType?.subtype.rawValue == "png")
         }
@@ -170,7 +170,7 @@ extension `RFC 2387 Tests` {
                 content: []
             )
 
-            #expect(imagePart.contentID == (try IETF.RFC.`5322`.Message.ID("test@example.com")))
+            #expect(IETF.RFC.`2387`.Related.contentID(of: imagePart) == (try IETF.RFC.`5322`.Message.ID("test@example.com")))
         }
 
         @Test
@@ -214,7 +214,7 @@ extension `RFC 2387 Tests` {
                 start: try IETF.RFC.`5322`.Message.ID("root@example.com")
             )
             #expect(related.start == (try IETF.RFC.`5322`.Message.ID("root@example.com")))
-            #expect(related.rootPart?.contentID == related.start)
+            #expect(related.rootPart.flatMap(IETF.RFC.`2387`.Related.contentID(of:)) == related.start)
         }
 
         @Test

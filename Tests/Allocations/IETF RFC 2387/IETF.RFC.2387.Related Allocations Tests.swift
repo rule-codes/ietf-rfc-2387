@@ -48,8 +48,8 @@
             let image = try IETF.RFC.`2387`.Related.inline(contentID: logo, contentType: .imagePNG, content: [Byte](utf8: "PNG"))
             let boundary = try IETF.RFC.`2046`.Boundary("----=_Part_2387")
             let related = try IETF.RFC.`2387`.Related(rootPart: html, relatedParts: [image], boundary: boundary)
-            Self.record("IETF.RFC.`2046`.BodyPart.contentID", expected: 4) {
-                Benchmark.consume(image.contentID)
+            Self.record("IETF.RFC.`2387`.Related.contentID(of:)", expected: 4) {
+                Benchmark.consume(IETF.RFC.`2387`.Related.contentID(of: image))
             }
             Self.record("IETF.RFC.`2387`.Related.boundary", expected: 0) {
                 Benchmark.consume(related.boundary)

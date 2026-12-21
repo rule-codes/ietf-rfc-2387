@@ -90,7 +90,7 @@ extension IETF.RFC.`2387`.Related {
         start: IETF.RFC.`5322`.Message.ID?,
         rootPart: IETF.RFC.`2046`.BodyPart
     ) throws(Error) {
-        if let start, rootPart.contentID != start {
+        if let start, Self.contentID(of: rootPart) != start {
             throw Error.startNotFound(start)
         }
     }
@@ -128,11 +128,11 @@ extension IETF.RFC.`2387`.Related {
     }
 }
 
-extension IETF.RFC.`2046`.BodyPart {
+extension IETF.RFC.`2387`.Related {
 
-    public var contentID: IETF.RFC.`5322`.Message.ID? {
+    public static func contentID(of part: IETF.RFC.`2046`.BodyPart) -> IETF.RFC.`5322`.Message.ID? {
         guard
-            let header = headers.custom.first(where: { $0.name == IETF.RFC.`5322`.Header.Name.contentId })
+            let header = part.headers.custom.first(where: { $0.name == IETF.RFC.`5322`.Header.Name.contentId })
         else { return nil }
         do throws(IETF.RFC.`5322`.Message.ID.Error) {
             return try IETF.RFC.`5322`.Message.ID(header.value.description)
@@ -180,15 +180,6 @@ extension IETF.RFC.`2387`.Related {
             start: start
         ).multipart
     }
-}
-
-extension IETF.RFC.`2045`.Parameter.Name {
-
-    public static let type = Self(__unchecked: (), rawValue: "type")
-
-    public static let start = Self(__unchecked: (), rawValue: "start")
-
-    public static let startInfo = Self(__unchecked: (), rawValue: "start-info")
 }
 
 extension IETF.RFC.`2387`.Related {

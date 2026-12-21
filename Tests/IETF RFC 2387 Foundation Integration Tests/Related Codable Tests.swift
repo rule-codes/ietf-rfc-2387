@@ -184,7 +184,7 @@ extension `Related Codable Tests` {
 
             #expect(decoded == original)
             #expect(decoded.parts.count == 2)
-            #expect(decoded.parts[1].contentID == (try IETF.RFC.`5322`.Message.ID("logo@example.com")))
+            #expect(IETF.RFC.`2387`.Related.contentID(of: decoded.parts[1]) == (try IETF.RFC.`5322`.Message.ID("logo@example.com")))
             #expect(decoded.multipart.subtype == .related)
         }
 
