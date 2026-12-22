@@ -90,9 +90,7 @@ let package = Package(
                 .product(name: "Cursor", package: "cursor", condition: .when(traits: ["Coder"])),
                 .product(name: "Parser", package: "parser", condition: .when(traits: ["Coder"])),
                 .product(name: "Serializer", package: "serializer", condition: .when(traits: ["Coder"])),
-                .product(name: "IETF RFC 2045", package: "ietf-rfc-2045", condition: .when(traits: ["Coder"])),
                 .product(name: "IETF RFC 2046", package: "ietf-rfc-2046", condition: .when(traits: ["Coder"])),
-                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322", condition: .when(traits: ["Coder"])),
                 .product(name: "Binary", package: "binary", condition: .when(traits: ["Coder"])),
             ]
         ),
@@ -124,13 +122,10 @@ let package = Package(
                 .target(name: "IETF RFC 2387"),
                 .target(name: "IETF RFC 2387 Coder"),
                 .product(name: "Byte", package: "byte"),
-                .product(name: "Coder", package: "coder"),
-                .product(name: "Cursor", package: "cursor"),
                 .product(name: "IETF RFC 2045", package: "ietf-rfc-2045"),
                 .product(name: "IETF RFC 2046", package: "ietf-rfc-2046"),
                 .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
                 .product(name: "IETF RFC 6838", package: "ietf-rfc-6838"),
-                .product(name: "Binary", package: "binary"),
             ]
         ),
     ],
