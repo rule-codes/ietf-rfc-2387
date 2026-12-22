@@ -5,7 +5,7 @@ public import IETF_RFC_5322
 
 extension IETF.RFC.`2387` {
 
-    @frozen public struct Related: Sendable, Hashable {
+    @frozen public struct Related: Hashable {
 
         public let multipart: IETF.RFC.`2046`.Multipart
 

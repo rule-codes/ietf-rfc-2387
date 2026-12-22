@@ -375,3 +375,18 @@ extension `RFC 2387 Tests` {
         }
     }
 }
+
+@Suite
+struct `RFC 2387 Content Type Tests` {
+    @Test
+    func `the content type of a related message is multipart related`() throws {
+        let related = try IETF.RFC.`2387`.Related(
+            rootPart: IETF.RFC.`2046`.BodyPart(contentType: .textHTMLUTF8, text: "<p>Root</p>"),
+            relatedParts: [],
+            boundary: try IETF.RFC.`2046`.Boundary("b")
+        )
+        let contentType = try related.contentType
+        #expect(contentType.type.rawValue == "multipart")
+        #expect(contentType.subtype.rawValue == "related")
+    }
+}
