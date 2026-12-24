@@ -11,7 +11,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.package(url: "https://github.com/rule-codes/ietf-rfc-2387", branch: "main")`
 - `.product(name: "IETF RFC 2387", package: "ietf-rfc-2387")`
 - `.product(name: "IETF RFC 2387 Foundation Integration", package: "ietf-rfc-2387")`
-- `.product(name: "IETF RFC 2387 Coder", package: "ietf-rfc-2387")`
+- `.product(name: "IETF RFC 2387 Coder", package: "ietf-rfc-2387")`, which needs `traits: ["Coder"]` on the `.package` line
 
 ## Products
 
