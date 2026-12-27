@@ -54,16 +54,13 @@ extension IETF.RFC.`2387` {
                 parameters[.startInfo] = startInfo
             }
 
-            let multipart: IETF.RFC.`2046`.Multipart
-            do throws(IETF.RFC.`2046`.Multipart.Error) {
-                multipart = try IETF.RFC.`2046`.Multipart(
+            let multipart = try Error.wrapping { () throws(IETF.RFC.`2046`.Multipart.Error) in
+                try IETF.RFC.`2046`.Multipart(
                     subtype: .related,
                     parts: allParts,
                     boundary: boundary,
                     additionalParameters: parameters
                 )
-            } catch {
-                throw Error.multipartError(error)
             }
 
             self.init(
@@ -73,6 +70,16 @@ extension IETF.RFC.`2387` {
                 start: start,
                 startInfo: startInfo
             )
+        }
+
+        package init(
+            parts: [IETF.RFC.`2046`.BodyPart],
+            boundary: IETF.RFC.`2046`.Boundary
+        ) throws(Error) {
+            guard let rootPart = parts.first else {
+                throw Error.emptyParts
+            }
+            try self.init(rootPart: rootPart, relatedParts: Array(parts.dropFirst()), boundary: boundary)
         }
     }
 }
@@ -104,10 +111,7 @@ extension IETF.RFC.`2387`.Related {
         guard multipart.subtype == .related else {
             return "multipart subtype is \(multipart.subtype), not related"
         }
-        guard let rootPart = multipart.parts.first else {
-            return Error.emptyParts.description
-        }
-        guard rootPart.contentType == rootType else {
+        guard let rootPart = multipart.parts.first, rootPart.contentType == rootType else {
             return "rootType does not match the root part's Content-Type"
         }
         do throws(Error) {
@@ -186,11 +190,7 @@ extension IETF.RFC.`2387`.Related {
 
     public var contentType: IETF.RFC.`2045`.ContentType {
         get throws(Error) {
-            do throws(IETF.RFC.`2046`.Multipart.Error) {
-                return try multipart.contentType
-            } catch {
-                throw Error.multipartError(error)
-            }
+            try Error.wrapping { () throws(IETF.RFC.`2046`.Multipart.Error) in try multipart.contentType }
         }
     }
 

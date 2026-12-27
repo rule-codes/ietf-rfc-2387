@@ -15,6 +15,18 @@ extension IETF.RFC.`2387`.Related {
     }
 }
 
+extension IETF.RFC.`2387`.Related.Error {
+    package static func wrapping<Value>(
+        _ body: () throws(IETF.RFC.`2046`.Multipart.Error) -> Value
+    ) throws(Self) -> Value {
+        do throws(IETF.RFC.`2046`.Multipart.Error) {
+            return try body()
+        } catch {
+            throw .multipartError(error)
+        }
+    }
+}
+
 extension IETF.RFC.`2387`.Related.Error: CustomStringConvertible {
     public var description: String {
         switch self {

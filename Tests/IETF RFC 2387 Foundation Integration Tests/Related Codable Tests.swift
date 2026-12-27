@@ -101,6 +101,44 @@ extension `Related Codable Tests` {
             }
         }
 
+        static func refusal(replacing text: String, with other: String) throws -> String? {
+            let json = String(decoding: try encodedObject { _ in }, as: UTF8.self)
+            let corrupted = json.replacingOccurrences(of: text, with: other)
+            #expect(corrupted != json)
+            do {
+                _ = try JSONDecoder().decode(IETF.RFC.`2387`.Related.self, from: Data(corrupted.utf8))
+                return nil
+            } catch DecodingError.dataCorrupted(let context) {
+                return context.debugDescription
+            }
+        }
+
+        @Test
+        func `Decoding a type parameter that does not name the root type throws`() throws {
+            #expect(
+                try Self.refusal(replacing: #""text\/html""#, with: #""text\/plain""#)
+                    == "type parameter does not describe rootType"
+            )
+        }
+
+        @Test
+        func `Decoding a start that names a related part throws, also where its parameter agrees`() throws {
+            let data = try Self.encodedObject { object in
+                object["start"] = "<logo@example.com>"
+                var multipart = object["multipart"] as? [String: Any]
+                var parameters = multipart?["additionalParameters"] as? [String: Any]
+                parameters?["start"] = "<logo@example.com>"
+                multipart?["additionalParameters"] = parameters
+                object["multipart"] = multipart
+            }
+            #expect {
+                try JSONDecoder().decode(IETF.RFC.`2387`.Related.self, from: data)
+            } throws: { error in
+                guard case DecodingError.dataCorrupted(let context) = error else { return false }
+                return context.debugDescription == "Start Content-ID '<logo@example.com>' not found in any body part"
+            }
+        }
+
         @Test
         func `Decoding without start while the start parameter remains throws`() throws {
             let data = try Self.encodedObject { object in

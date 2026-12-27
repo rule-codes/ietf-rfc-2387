@@ -128,6 +128,37 @@ extension `RFC 2387 Tests` {
         }
 
         @Test
+        func `a related message without parts is refused`() throws {
+            let boundary = try IETF.RFC.`2046`.Boundary("b")
+            #expect(throws: IETF.RFC.`2387`.Related.Error.emptyParts) {
+                try IETF.RFC.`2387`.Related(parts: [], boundary: boundary)
+            }
+        }
+
+        @Test
+        func `a start-info that no parameter can hold is refused with its value`() throws {
+            let root = IETF.RFC.`2046`.BodyPart(contentType: .textHTMLUTF8, text: "<p>Test</p>")
+            let boundary = try IETF.RFC.`2046`.Boundary("b")
+            #expect(
+                throws: IETF.RFC.`2387`.Related.Error.multipartError(.invalidParameterValue(name: "start-info", value: "-o \"ps\""))
+            ) {
+                try IETF.RFC.`2387`.Related(rootPart: root, relatedParts: [], boundary: boundary, startInfo: "-o \"ps\"")
+            }
+        }
+
+        @Test
+        func `each error says what is wrong`() throws {
+            typealias Error = IETF.RFC.`2387`.Related.Error
+            #expect(Error.emptyParts.description == "Multipart/related must have at least one body part")
+            #expect(Error.missingRootType.description == "Root part must have a Content-Type header")
+            #expect(
+                Error.startNotFound(try IETF.RFC.`5322`.Message.ID("root@example.com")).description
+                    == "Start Content-ID '<root@example.com>' not found in any body part"
+            )
+            #expect(Error.multipartError(.emptyParts).description == "Multipart error: \(IETF.RFC.`2046`.Multipart.Error.emptyParts)")
+        }
+
+        @Test
         func `Creating Related struct directly`() throws {
             let htmlPart = IETF.RFC.`2046`.BodyPart(contentType: .textHTMLUTF8, text: "<p>Test</p>")
 
@@ -171,6 +202,18 @@ extension `RFC 2387 Tests` {
             )
 
             #expect(IETF.RFC.`2387`.Related.contentID(of: imagePart) == (try IETF.RFC.`5322`.Message.ID("test@example.com")))
+        }
+
+        @Test
+        func `a Content-ID that is no message identifier is no Content-ID`() throws {
+            var headers = IETF.RFC.`2046`.BodyPart.Headers()
+            headers.contentType = .imagePNG
+            headers.custom.append(
+                IETF.RFC.`5322`.Header(name: .contentId, value: try IETF.RFC.`5322`.Header.Value("no identifier"))
+            )
+            let part = IETF.RFC.`2046`.BodyPart(headers: headers, content: IETF.RFC.`2046`.BodyPart.Content([Byte](utf8: "PNG")))
+
+            #expect(IETF.RFC.`2387`.Related.contentID(of: part) == nil)
         }
 
         @Test

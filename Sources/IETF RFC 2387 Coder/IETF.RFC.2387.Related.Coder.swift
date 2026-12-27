@@ -40,24 +40,12 @@
                 subtype: .related
             )
 
-            let multipart: IETF.RFC.`2046`.Multipart
-            do throws(IETF.RFC.`2046`.Multipart.Error) {
-                multipart = try multipartCoder.parse(&input)
-            } catch {
-                throw Failure.multipartError(error)
-            }
-
-            guard let rootPart = multipart.parts.first else {
-                input.seek(to: start)
-                throw Failure.emptyParts
+            let multipart = try Failure.wrapping { () throws(IETF.RFC.`2046`.Multipart.Error) in
+                try multipartCoder.parse(&input)
             }
 
             do throws(Failure) {
-                return try IETF.RFC.`2387`.Related(
-                    rootPart: rootPart,
-                    relatedParts: Array(multipart.parts.dropFirst()),
-                    boundary: multipart.boundary
-                )
+                return try IETF.RFC.`2387`.Related(parts: multipart.parts, boundary: multipart.boundary)
             } catch {
                 input.seek(to: start)
                 throw error
