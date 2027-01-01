@@ -1,35 +1,28 @@
 [
   {
     "place": "Sources/IETF RFC 2387 Foundation Integration/IETF.RFC.2387.Related+Codable.swift init unseen",
-    "digest": "40b9ca27abe63265-d187e219158105d8",
+    "digest": "40b9ca27abe63265-d709c76fe4ba4d8f",
     "claim": "safe",
     "reason": "`decodeIfPresent(_:forKey:)` states no precondition: it takes every type and key and answers with a value, nil or an error. `init(from:)` hands over a type that is Decodable and a case of its own `CodingKeys`, here `start`.",
     "writer": 9756
   },
   {
     "place": "Sources/IETF RFC 2387 Foundation Integration/IETF.RFC.2387.Related+Codable.swift init unseen",
-    "digest": "58e0c3c1e187d3eb-d187e219158105d8",
+    "digest": "58e0c3c1e187d3eb-d709c76fe4ba4d8f",
     "claim": "safe",
     "reason": "`decodeIfPresent(_:forKey:)` states no precondition: it takes every type and key and answers with a value, nil or an error. `init(from:)` hands over String and a case of its own `CodingKeys`, here `startInfo`.",
     "writer": 9756
   },
   {
-    "place": "Sources/IETF RFC 2387 Foundation Integration/IETF.RFC.2387.Related+Codable.swift init unseen",
-    "digest": "5a447c8c9a94504e-d187e219158105d8",
-    "claim": "safe",
-    "reason": "`DecodingError.dataCorrupted` and its `Context` only store what they are given and take every value. `init(from:)` hands over the coding path of its own container and the text that `inconsistency` gave.",
-    "writer": 9756
-  },
-  {
     "place": "Sources/IETF RFC 2387 Foundation Integration/IETF.RFC.2387.Related+Codable.swift encode unseen",
-    "digest": "961c3a64d6c8885c-c6701f643f6a72c1",
+    "digest": "961c3a64d6c8885c-8faf9bfaef589a3c",
     "claim": "safe",
     "reason": "`encodeIfPresent(_:forKey:)` states no precondition: it takes every value and key and answers with an error at most. `encode(to:)` hands over its own stored `start` and the case of `CodingKeys` with that name.",
     "writer": 9756
   },
   {
     "place": "Sources/IETF RFC 2387 Foundation Integration/IETF.RFC.2387.Related+Codable.swift encode unseen",
-    "digest": "1358bb056238dc80-c6701f643f6a72c1",
+    "digest": "1358bb056238dc80-8faf9bfaef589a3c",
     "claim": "safe",
     "reason": "`encodeIfPresent(_:forKey:)` states no precondition: it takes every value and key and answers with an error at most. `encode(to:)` hands over its own stored `startInfo` and the case of `CodingKeys` with that name.",
     "writer": 9756
